@@ -1,0 +1,15 @@
+@use "../abstracts";
+
+html {
+    font-size: 62.5%;
+}
+
+body {
+    font-size: clamp(0.8rem, 2vw + 0.2rem, 1.6rem);
+
+    font-family: "Plus Jakarta Sans", sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+}

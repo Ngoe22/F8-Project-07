@@ -1,0 +1,91 @@
+@use "../abstracts";
+
+// BUTTON
+
+// &__btn {
+//     @include components.btn_light(15px ,10px , 10px);
+//     &:hover {
+//         @include components.btn_light--hover;
+//     }
+// }
+
+// &__btn {
+//     @include components.btn_dark(15px ,10px , 10px);
+//     &:hover {
+//         @include components.btn_dark--hover;
+//     }
+// }
+
+//
+@mixin btn_dark($paddingX: 0, $paddingY: 0, $radius: 0) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: $paddingX $paddingY;
+    border-radius: $radius;
+    background-color: abstracts.$primaryColor_dark;
+    color: white;
+    transition: 1s;
+    cursor: pointer;
+}
+
+@mixin btn_dark--hover() {
+    background-color: abstracts.$primaryColor_light;
+    box-shadow: 0 5px 6px 0 rgba(abstracts.$descGray, 0.5);
+}
+
+//
+
+@mixin btn_light($paddingX: 0, $paddingY: 0, $radius: 0) {
+    width: fit-content;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: $paddingX $paddingY;
+    border-radius: $radius;
+    background-color: abstracts.$primaryColor_light;
+    color: white;
+    transition: 1s;
+    cursor: pointer;
+}
+
+@mixin btn_light--hover() {
+    background-color: abstracts.$primaryColor_dark;
+    box-shadow: 0 5px 6px 0 rgba(abstracts.$descGray, 0.5);
+}
+
+// DOTS
+
+// &__dots {
+//     @include components.dots(10px);
+// }
+
+// &__dot {
+//     @include components.dot;
+//     &--active {
+//         @include components.dot--active(red);
+//     }
+// }
+
+@mixin dots($gap: 0) {
+    @include abstracts.flexLine;
+    justify-content: center;
+    gap: $gap;
+}
+
+@mixin dot($size: 10px, $color: gray) {
+    height: $size;
+    width: $size;
+    border-radius: 50%;
+    background-color: $color;
+    transition: 1s;
+    cursor: pointer;
+}
+
+@mixin dot--active($color: gray) {
+    scale: 1.1;
+    background-color: $color;
+}

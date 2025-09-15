@@ -1,0 +1,84 @@
+$grid-breakpoints: (
+    xs: 0px,
+    sm: 576px,
+    md: 768px,
+    lg: 992px,
+    xl: 1200px,
+    xxl: 1400px,
+);
+$container-max-widths: (
+    xs: 100%,
+    sm: 100%,
+    md: 720px,
+    lg: 960px,
+    xl: 1140px,
+    xxl: 1320px,
+);
+
+//                                          abstracts.$bgColor;
+//                                    @include abstracts.$pj_heading;
+
+//  -----------
+// color
+
+//  #201830
+//  #936cdd
+//  #665f73
+$primaryColor_dark: rgb(32, 24, 48);
+$primaryColor_light: rgb(147, 108, 221);
+$descGray: rgb(102, 95, 115);
+$bgColor: #fff8f3;
+
+// element
+
+@mixin pj_heading {
+    color: $primaryColor_dark;
+    /* H2 */
+    font-size: 4.2rem;
+    font-weight: 700;
+    line-height: 1.23;
+}
+
+@mixin pj_desc {
+    color: $descGray;
+    /* desc */
+    font-size: 1.8rem;
+    line-height: 1.66;
+}
+
+// heading underline deco
+
+// &--deco {
+//     @include abstracts.pj_headingDeco;
+//     & span {
+//         @include abstracts.pj_headingDeco-span;
+//     }
+
+//     &::before {
+//         @include abstracts.pj_headingDeco--before;
+//     }
+// }
+
+@mixin pj_headingDeco {
+    position: relative;
+}
+@mixin pj_headingDeco-span {
+    position: relative;
+    z-index: 1;
+}
+@mixin pj_headingDeco--before {
+    content: "";
+    display: block;
+    position: absolute;
+    //
+    bottom: -40%;
+    left: 50%;
+    translate: -50%;
+    //
+    width: 100%;
+    height: 80%;
+    background-image: url(../img/deco/textDeco.svg);
+    background-size: 100%;
+    background-repeat: no-repeat;
+    z-index: 0;
+}

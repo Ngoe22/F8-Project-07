@@ -1,0 +1,112 @@
+@use "./abstracts" as abs;
+
+/* grid */
+
+// mixins
+@mixin cir_calc($colSize, $colInRow, $infix) {
+    .row-cols-#{$infix}-#{$colInRow} > * {
+        width: calc(100% / #{$colInRow});
+    }
+}
+
+@mixin colSpan_calc($colSize, $colSpan, $infix) {
+    .col-#{$infix}-#{$colSpan} {
+        width: calc(100% * #{$colSpan} / #{$colSize});
+    }
+}
+
+@mixin offset_calc($colSize, $offset, $infix) {
+    .offset-#{$infix}-#{$offset} {
+        margin-left: calc(100% * #{$offset} / #{$colSize});
+    }
+}
+
+@mixin gutter_calc($i, $infix) {
+    $gutter_length: $i * 5;
+    .gX-#{$infix}-#{$gutter_length} {
+        --gtrX: #{$gutter_length}px;
+    }
+    .gY-#{$infix}-#{$gutter_length} {
+        --gtrY: #{$gutter_length}px;
+    }
+}
+
+// Vars
+$columnSize: 12;
+
+// placeholder
+%gutter_padding {
+    padding-top: calc(var(--gtrY) * 0.5);
+    padding-bottom: calc(var(--gtrY) * 0.5);
+    padding-left: calc(var(--gtrX) * 0.5);
+    padding-right: calc(var(--gtrX) * 0.5);
+}
+
+// classes
+.container,
+.container--fluid {
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    --gtrX: 0px;
+    --gtrY: 0px;
+        padding-left: calc(var(--gtrX) * 0.5);
+    padding-right: calc(var(--gtrX) * 0.5);
+}
+
+.container--fluid {
+  padding: 0;
+}
+
+.row {
+    display: flex;
+    flex-wrap: wrap;
+    margin-top: calc(var(--gtrY) * -1);
+    margin-bottom: calc(var(--gtrY) * -1);
+    margin-left: calc(var(--gtrX) * -0.5);
+    margin-right: calc(var(--gtrX) * -0.5);
+}
+
+.col {
+    @extend %gutter_padding;
+    flex-shrink: 0;
+}
+
+// loop
+@each $key, $value in abs.$grid-breakpoints {
+    /* #{$key} : #{$value} */
+
+    @media (min-width: $value) {
+        .row-rev-#{$key}-on {
+            flex-direction: row-reverse;
+        }
+        .row-rev-#{$key}-off {
+            flex-direction: row;
+        }
+
+        /* container width */
+        .container {
+            max-width: map-get(abs.$container-max-widths, $key);
+        }
+
+        /* gutter */
+        @for $i from 0 through $columnSize {
+            @include gutter_calc($i, $key);
+        }
+
+        /* col in row */
+        @for $i from 1 through $columnSize {
+            @include cir_calc($columnSize, $i, $key);
+        }
+
+        /* col span */
+        @for $i from 1 through $columnSize {
+            @include colSpan_calc($columnSize, $i, $key);
+        }
+
+        /* offset */
+        @for $i from 0 through $columnSize {
+            @include offset_calc($columnSize, $i, $key);
+        }
+    }
+}

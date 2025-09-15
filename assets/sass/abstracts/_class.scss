@@ -1,0 +1,21 @@
+@use "./mixins";
+
+.pj_headingDeco {
+    position: relative;
+}
+
+.pj_headingDeco span {
+    position: relative;
+    z-index: 1;
+}
+
+.pj_headingDeco::before {
+    content: "";
+    display: block;
+    @include mixins.absPosition($b: -80%);
+    @include mixins.size(100%, 100%);
+    background-image: url(../img/deco/textDeco.svg);
+    background-size: 100%;
+    background-repeat: no-repeat;
+    z-index: 0;
+}
