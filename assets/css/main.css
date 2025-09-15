@@ -184,7 +184,7 @@ html {
 }
 
 body {
-  font-size: clamp(0.8rem, 2vw + 0.2rem, 1.6rem);
+  font-size: 1.6rem;
   font-family: "Plus Jakarta Sans", sans-serif;
 }
 
@@ -241,6 +241,7 @@ body {
   gap: 30px;
 }
 .header__btn {
+  font-size: 1.6rem;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -480,6 +481,7 @@ body {
   gap: 28px;
 }
 .hero__btn {
+  font-size: 1.6rem;
   width: fit-content;
   display: flex;
   align-items: center;
@@ -545,6 +547,7 @@ body {
   margin: 20px 0 40px;
 }
 .trending__btn {
+  font-size: 1.6rem;
   width: fit-content;
   display: flex;
   align-items: center;
@@ -607,7 +610,6 @@ body {
 
 /* CATEGORY */
 .category {
-  margin-top: 50px;
   padding: 100px 0 60px;
   text-align: center;
 }
@@ -702,6 +704,7 @@ body {
   line-height: 1.71;
 }
 .category__btn {
+  font-size: 1.6rem;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -734,6 +737,7 @@ body {
 }
 .blog__btn {
   flex-shrink: 0;
+  font-size: 1.6rem;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -966,6 +970,7 @@ body {
   color: #aba6b5;
 }
 .subs__btn {
+  font-size: 1.6rem;
   width: fit-content;
   display: flex;
   align-items: center;
