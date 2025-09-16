@@ -1104,9 +1104,6 @@ body {
   .blog__list .row {
     flex-wrap: nowrap;
   }
-  .blog__item {
-    height: 300px;
-  }
   .blog__dots {
     display: flex;
   }
